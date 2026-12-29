@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Builder"
+  short_description: "Build, draft, and revise fiction and interactive stories"
+  default_prompt: "Use $story-builder to turn my idea into a story in my preferred voice and format."
