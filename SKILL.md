@@ -1,5 +1,6 @@
 ---
 name: story-builder
+license: MIT
 description: "Collaborate on fiction from rough idea to finished manuscript. Use for story development, worldbuilding, plotting, writing or continuing scenes and chapters, branching or spoken adventures, and fiction revision or continuity checks. Excludes software user stories, social posts and business narratives."
 ---
 

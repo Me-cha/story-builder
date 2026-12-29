@@ -4,24 +4,47 @@ A collaborative fiction-writing skill that helps you develop a rough idea into o
 
 Use it for short stories, novel chapters, ongoing series, scripts, quiet or experimental fiction, and interactive or spoken adventures. Your creative decisions guide the work. The skill contributes ideas, explains their consequences and asks meaningful questions as you develop the story together.
 
-**Skill name** · `story-builder`  
-**Invocation** · `$story-builder`  
-**Primary environment** · Codex with access to your story project
+**Skill name** · `story-builder`
+
+**Codex invocation** · `$story-builder`
+
+**Claude Code invocation** · `/story-builder`
+
+**Environment** · An agent with access to your story project
 
 ## Installation
 
-You need Git, a Codex installation with local skill support, and access to this private GitHub repository. The skill itself needs no API key, Python runtime, package installation or external service. Your normal Codex account and usage requirements still apply.
+The repository is public and available under the [MIT license](LICENSE). Anyone can clone, install, use and adapt the skill. GitHub repository write access remains controlled by the owner. Changes can be proposed through pull requests from forks, as described in [contributing](CONTRIBUTING.md).
+
+You need Codex or Claude Code with local skill support. The skill itself needs no API key, Python runtime or external service. Your normal agent account and usage requirements still apply.
+
+### Quick install with the Skills CLI
+
+With Node.js 22.20 or later and Git installed, choose your agent.
+
+```sh
+# Codex, available across projects
+npx skills add Me-cha/story-builder --skill story-builder -a codex -g
+
+# Claude Code, available across projects
+npx skills add Me-cha/story-builder --skill story-builder -a claude-code -g
+```
+
+Omit `-g` to install into the current project. Inspect the available skill before installing with `npx skills add Me-cha/story-builder --list`. These commands use the [Skills CLI](https://github.com/vercel-labs/skills). For a reproducible version, use `https://github.com/Me-cha/story-builder/tree/v1.0.0` in place of `Me-cha/story-builder`.
+
+### Manual installation
+
+The manual method below requires only Git and your agent. No GitHub login is needed for an HTTPS clone of this public repository.
 
 The commands below use a macOS or Linux shell. Pick one installation scope. Avoid installing multiple copies with the same skill name.
 
-### Install globally
+### Install globally for Codex
 
-With GitHub CLI installed, authenticate and clone the repository into a permanent location.
+Clone the repository into a permanent location.
 
 ```sh
-gh auth login
 mkdir -p "$HOME/Projects/Skills"
-gh repo clone Me-cha/story-builder "$HOME/Projects/Skills/story-builder"
+git clone https://github.com/Me-cha/story-builder.git "$HOME/Projects/Skills/story-builder"
 ```
 
 If that folder already contains this checkout, skip cloning. If you use an SSH key registered with GitHub, you can clone without GitHub CLI.
@@ -43,7 +66,7 @@ If you already have an installation in `~/.codex/skills/story-builder`, you can 
 
 Codex supports user skills in `~/.agents/skills`, project skills in `.agents/skills`, and symlinked skill folders. See the [official skill documentation](https://developers.openai.com/codex/skills/).
 
-### Install for one project
+### Install for one Codex project
 
 Run this from the project where you write your stories, after cloning the skill repository.
 
@@ -52,7 +75,20 @@ mkdir -p .agents/skills
 ln -s "$HOME/Projects/Skills/story-builder" .agents/skills/story-builder
 ```
 
-A link to your home directory works on your machine. To share the skill as part of a project checkout, copy the skill folder into the project's `.agents/skills` directory and omit its `.git` directory. Only share it with people authorized to receive this private repository.
+A link to your home directory works on your machine. To share the skill as part of a project checkout, copy the skill folder into the project's `.agents/skills` directory, omit its `.git` directory and retain the MIT license notice.
+
+### Install manually for Claude Code
+
+After cloning, copy the runtime files and license to Claude Code's personal skill directory. Use this for a fresh installation; preserve local customizations before updating an existing copy.
+
+```sh
+mkdir -p "$HOME/.claude/skills/story-builder"
+cp "$HOME/Projects/Skills/story-builder/SKILL.md" "$HOME/.claude/skills/story-builder/"
+cp "$HOME/Projects/Skills/story-builder/LICENSE" "$HOME/.claude/skills/story-builder/"
+cp -R "$HOME/Projects/Skills/story-builder/references" "$HOME/.claude/skills/story-builder/"
+```
+
+For a project-only installation, use `.claude/skills/story-builder` inside that project instead. Start Claude Code there and invoke `/story-builder`. The example prompts below use Codex's `$story-builder`; replace that prefix with `/story-builder` in Claude Code. See [Claude Code skill documentation](https://code.claude.com/docs/en/skills).
 
 ### Verify installation
 
@@ -206,6 +242,8 @@ Discussion and trial ideas stay in the conversation unless you ask to save them.
 ```text
 story-builder/
 ├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
@@ -232,7 +270,7 @@ Codex reads the entrypoint and loads the relevant reference guides as needed. Se
 
 ## Updates and removal
 
-For a linked installation, update the checkout.
+For a Skills CLI installation, use `npx skills check` and `npx skills update story-builder`. For a linked installation, update the checkout.
 
 ```sh
 git -C "$HOME/Projects/Skills/story-builder" pull --ff-only
@@ -245,6 +283,7 @@ story_skill_checkout="$HOME/Projects/Skills/story-builder"
 story_skill_install="$HOME/.codex/skills/story-builder"
 mkdir -p "$story_skill_install/agents" "$story_skill_install/references"
 cp "$story_skill_checkout/SKILL.md" "$story_skill_install/SKILL.md"
+cp "$story_skill_checkout/LICENSE" "$story_skill_install/LICENSE"
 cp "$story_skill_checkout/agents/openai.yaml" "$story_skill_install/agents/openai.yaml"
 cp "$story_skill_checkout/references/"*.md "$story_skill_install/references/"
 ```
@@ -261,7 +300,7 @@ For a project link, use `.agents/skills/story-builder` from that project. Restar
 
 ## Troubleshooting and limits
 
-- **Repository not found.** Check that your GitHub account has access to `Me-cha/story-builder`. Private repositories may appear missing to unauthorized accounts. With GitHub CLI, run `gh auth status`.
+- **Repository not found.** Check the spelling of `Me-cha/story-builder` and your connection. The HTTPS clone is public and requires no GitHub authentication.
 - **Destination already exists.** Inspect the checkout or installation before changing it. Skip cloning an existing checkout and use `git pull --ff-only` to update it.
 - **Skill missing or duplicated.** Confirm the link points to a directory containing `SKILL.md`, keep one active installation, and restart the session.
 - **The story forgets a prior decision.** Provide the accepted passage or continuity file and identify the current version. The skill cannot guarantee recall across sessions without available source material.
